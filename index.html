@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Live SGX top 20 stocks by trading volume, refreshed every five minutes." />
+    <title>SGX Volume Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="SGX Volume Board home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>SGX <strong>VOLUME BOARD</strong></span>
+        </a>
+        <div class="market-status">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="market-status">Checking market</span>
+          <span class="sgt">SGT</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <p class="eyebrow"><span></span> Singapore Exchange · Live monitor</p>
+            <h1>Market activity,<br /><em>ranked by volume.</em></h1>
+            <p class="intro">The 20 most actively traded SGX stocks, updated automatically every five minutes.</p>
+          </div>
+          <div class="refresh-card">
+            <p>Next refresh</p>
+            <div class="countdown" id="countdown">05:00</div>
+            <button id="refresh-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-5h-5" /></svg>
+              Refresh now
+            </button>
+          </div>
+        </section>
+
+        <section class="board" aria-labelledby="board-title">
+          <div class="board-heading">
+            <div>
+              <p class="section-number">01 / MARKET PULSE</p>
+              <h2 id="board-title">Top 20 by volume</h2>
+            </div>
+            <div class="last-updated">
+              <span>Last updated</span>
+              <strong id="last-updated">—</strong>
+            </div>
+          </div>
+
+          <div class="notice" id="notice" role="status" hidden></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Rank</th>
+                  <th scope="col">Counter</th>
+                  <th scope="col" class="numeric">Last</th>
+                  <th scope="col" class="numeric">Change</th>
+                  <th scope="col" class="numeric">Change %</th>
+                  <th scope="col" class="numeric">Volume</th>
+                  <th scope="col" class="numeric optional">Value</th>
+                </tr>
+              </thead>
+              <tbody id="volume-rows">
+                <tr class="loading-row"><td colspan="7"><span class="loader"></span> Loading SGX market data…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="data-note">Prices in SGD · Volume shown in shares · Source: Singapore Exchange</p>
+        </section>
+      </main>
+
+      <footer>
+        <p>Built for a clearer read on Singapore's market.</p>
+        <p>Market data may be delayed. Not financial advice.</p>
+      </footer>
+    </div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
